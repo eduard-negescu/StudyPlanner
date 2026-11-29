@@ -1,0 +1,16 @@
+BAC_WORKS: tuple[tuple[str, str, int], ...] = (
+    ("Amintiri din copilărie", "Ion Creangă", 75),
+    ("Baltagul", "Mihail Sadoveanu", 100),
+    ("Enigma Otiliei", "George Călinescu", 100),
+    ("Eu nu strivesc corola de minuni a lumii", "Lucian Blaga", 60),
+    ("Ion", "Liviu Rebreanu", 120),
+    ("Luceafărul", "Mihai Eminescu", 90),
+    ("Moara cu noroc", "Ioan Slavici", 90),
+    ("Moromeții", "Marin Preda", 100),
+    ("O scrisoare pierdută", "Ion Luca Caragiale", 90),
+    ("Povestea lui Harap-Alb", "Ion Creangă", 90),
+    ("Plumb", "George Bacovia", 60),
+    ("Riga Crypto și lapona Enigel", "Ion Barbu", 75),
+    ("Testament", "Tudor Arghezi", 70),
+    ("Ultima noapte de dragoste, întâia noapte de război", "Camil Petrescu", 110),
+)
