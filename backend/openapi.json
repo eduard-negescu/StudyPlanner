@@ -566,6 +566,11 @@
             "minLength": 8,
             "title": "Password",
             "type": "string"
+          },
+          "seed_test_data": {
+            "default": false,
+            "title": "Seed Test Data",
+            "type": "boolean"
           }
         },
         "required": [

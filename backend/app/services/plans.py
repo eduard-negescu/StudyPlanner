@@ -37,7 +37,7 @@ def _to_scheduler_task(task: Task) -> SchedulerTask:
 
 
 async def generate_plan(
-    session: AsyncSession, user: User, payload: PlanGenerateRequest
+    session: AsyncSession, user: User, payload: PlanGenerateRequest, *, commit: bool = True
 ) -> PlanDetail:
     tasks = (
         await session.scalars(
@@ -133,7 +133,10 @@ async def generate_plan(
         ]
         session.add(plan_day)
 
-    await session.commit()
+    if commit:
+        await session.commit()
+    else:
+        await session.flush()
     detail = await get_plan_detail(session, user.id, plan.id)
     if detail is None:
         raise RuntimeError("Plan snapshot disappeared after commit")

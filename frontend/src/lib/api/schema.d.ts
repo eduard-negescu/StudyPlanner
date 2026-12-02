@@ -463,6 +463,11 @@ export interface components {
             email: string;
             /** Password */
             password: string;
+            /**
+             * Seed Test Data
+             * @default false
+             */
+            seed_test_data: boolean;
         };
         /** TaskCreate */
         TaskCreate: {

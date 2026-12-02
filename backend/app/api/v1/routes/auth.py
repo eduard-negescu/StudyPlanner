@@ -22,6 +22,7 @@ from app.core.security import (
 from app.models.refresh_token import RefreshToken
 from app.models.user import User
 from app.schemas.auth import LoginRequest, RegisterRequest, UserOut
+from app.services.sample_data import seed_test_data
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -57,6 +58,9 @@ async def register(
     )
     session.add(user)
     await session.flush()
+
+    if payload.seed_test_data:
+        await seed_test_data(session, user)
 
     access = create_access_token(user.id)
     refresh = create_refresh_token(user.id)

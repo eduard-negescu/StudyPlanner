@@ -5,11 +5,13 @@ import { useMutation } from "@tanstack/react-query"
 import { register as registerUser, type UserOut } from "@/lib/api/auth"
 import { toParsedApiError } from "@/lib/api/errors"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Icon } from "@/components/ui/icon"
 import { Input } from "@/components/ui/input"
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -20,12 +22,13 @@ interface RegisterValues {
   display_name: string
   email: string
   password: string
+  seed_test_data: boolean
 }
 
 export function RegisterForm({ onSuccess }: { onSuccess: (user: UserOut) => void }) {
   const [formError, setFormError] = useState<string | null>(null)
   const form = useForm<RegisterValues>({
-    defaultValues: { display_name: "", email: "", password: "" },
+    defaultValues: { display_name: "", email: "", password: "", seed_test_data: false },
   })
   const mutation = useMutation({
     mutationFn: (values: RegisterValues) =>
@@ -33,6 +36,7 @@ export function RegisterForm({ onSuccess }: { onSuccess: (user: UserOut) => void
         email: values.email,
         password: values.password,
         display_name: values.display_name.trim() ? values.display_name.trim() : null,
+        seed_test_data: values.seed_test_data,
       }),
   })
 
@@ -67,7 +71,7 @@ export function RegisterForm({ onSuccess }: { onSuccess: (user: UserOut) => void
             <FormItem>
               <FormLabel>Nume afișat (opțional)</FormLabel>
               <FormControl>
-                <Input {...field} autoComplete="name" placeholder="Ex. Rebeca P." />
+                <Input {...field} autoComplete="name" placeholder="Numele tău" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -106,6 +110,28 @@ export function RegisterForm({ onSuccess }: { onSuccess: (user: UserOut) => void
                 />
               </FormControl>
               <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="seed_test_data"
+          render={({ field }) => (
+            <FormItem className="flex items-start gap-3 space-y-0 border-3 border-ink bg-paper px-3 py-3">
+              <FormControl>
+                <Checkbox
+                  checked={field.value}
+                  onCheckedChange={(value) => field.onChange(value === true)}
+                />
+              </FormControl>
+              <div className="space-y-0.5">
+                <FormLabel className="text-[0.86rem] font-extrabold leading-tight">
+                  Creează contul cu date de test
+                </FormLabel>
+                <FormDescription className="text-[0.78rem] leading-tight">
+                  Adaugă sarcini și un plan demonstrativ ca să poți explora aplicația imediat.
+                </FormDescription>
+              </div>
             </FormItem>
           )}
         />

@@ -28,6 +28,29 @@ async def test_register_login_and_me(client) -> None:
     assert me.json()["id"] == body["id"]
 
 
+async def test_register_with_test_data_seeds_tasks_and_plan(client) -> None:
+    response = await client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": "seed@example.com",
+            "password": "password123",
+            "seed_test_data": True,
+        },
+    )
+    assert response.status_code == 201
+
+    tasks = await client.get("/api/v1/tasks")
+    assert tasks.status_code == 200
+    titles = {task["title"] for task in tasks.json()}
+    assert "Examen Matematică" in titles
+    assert "Recapitulare „Luceafărul”" in titles
+    assert any(task["done"] for task in tasks.json())
+
+    plans = await client.get("/api/v1/plans")
+    assert plans.status_code == 200
+    assert len(plans.json()) == 1
+
+
 async def test_me_requires_authentication(client) -> None:
     response = await client.get("/api/v1/auth/me")
     assert response.status_code == 401

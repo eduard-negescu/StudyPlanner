@@ -18,7 +18,7 @@ describe("LoginForm", () => {
 
     renderWithProviders(<LoginForm onSuccess={onSuccess} />)
 
-    await user.type(screen.getByLabelText("Email"), "rebeca@example.com")
+    await user.type(screen.getByLabelText("Email"), "user@example.com")
     await user.type(screen.getByLabelText("Parolă"), "parola123")
     await user.click(screen.getByRole("button", { name: /conectează-te/i }))
 
